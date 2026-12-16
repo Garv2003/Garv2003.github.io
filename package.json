@@ -2,6 +2,7 @@
   "name": "portfolio",
   "type": "module",
   "version": "0.1.0",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
     "dev": "astro dev",
