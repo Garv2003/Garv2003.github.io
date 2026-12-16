@@ -16,7 +16,7 @@ const fmt = (d: string) =>
     <p style="color:var(--muted);margin-top:12px;">Incidents I debugged, systems I designed, and what they taught me.</p>
     <div class="postlist">
       {posts.map((p) => (
-        <a class="postcard" href={`/blog/${p.slug}`}>
+        <a class="postcard" href={`/blog/${p.id}`}>
           <span class="d">{fmt(p.data.date)}</span>
           <h3>{p.data.title}</h3>
           <p>{p.data.description}</p>

@@ -34,11 +34,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm audit signatures
-      # Report-only: the pinned Astro 4 tree carries known high/critical
-      # advisories (astro, vite, sharp, zod, ...) whose fixes need a major
-      # Astro upgrade. Make this blocking once that upgrade lands.
+      # Blocking: any high or critical advisory in the dependency tree fails
+      # the build before anything is deployed.
       - run: npm audit --audit-level high
-        continue-on-error: true
       - run: npm run build
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
