@@ -1,0 +1,26 @@
+# Dependabot keeps npm packages and the SHA-pinned GitHub Actions current.
+# Cooldowns delay adopting a fresh release for a few days so a compromised
+# publish is more likely to be caught and yanked before it lands here.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: increase
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
