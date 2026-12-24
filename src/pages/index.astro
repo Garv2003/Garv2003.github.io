@@ -38,6 +38,11 @@ const work = [
 ];
 
 const projects = [
+  { title: 'Wataru — AI Gateway',
+    body: 'One OpenAI-compatible endpoint for my side projects — picks a provider key with budget left, and fails over inside the same request when a provider breaks.',
+    stats: ['Automatic failover', 'Per-key budgets'],
+    tags: ['TypeScript', 'Cloudflare Workers', 'Durable Objects', 'D1'],
+    url: '/blog/wataru-failover' },
   { title: 'Code Execution Engine',
     body: 'LeetCode-style backend in Go — worker pool with buffered channels, ephemeral Docker containers per submission with resource limits and context timeouts, SSE streaming for real-time output.',
     stats: ['20 languages', 'No-network sandbox'],
@@ -209,7 +214,9 @@ const contacts = [
               <p>{p.body}</p>
               <div class="tags">{p.stats.map((s) => <span class="project-stat">{s}</span>)}</div>
               <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
-              <a class="project-link" href={p.url} target="_blank" rel="noopener">View on GitHub →</a>
+              {p.url.startsWith('/')
+                ? <a class="project-link" href={p.url}>Read the case study →</a>
+                : <a class="project-link" href={p.url} target="_blank" rel="noopener">View on GitHub →</a>}
             </div>
           ))}
         </div>
