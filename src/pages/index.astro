@@ -40,12 +40,12 @@ const work = [
 const projects = [
   { title: 'Code Execution Engine',
     body: 'LeetCode-style backend in Go — worker pool with buffered channels, ephemeral Docker containers per submission with resource limits and context timeouts, SSE streaming for real-time output.',
-    stats: ['3.2s → 450ms', '500+ concurrent'],
+    stats: ['20 languages', 'No-network sandbox'],
     tags: ['Go', 'Docker SDK', 'Redis Pub/Sub', 'SSE', 'Goroutines'],
     url: 'https://github.com/garv2003/code-execution-engine' },
   { title: 'HTTP Load Balancer',
     body: 'Production-style Go load balancer with multiple routing strategies, runtime config reload without dropping traffic via fsnotify + sync.RWMutex, and active health checks with failure isolation.',
-    stats: ['Zero-downtime reload'],
+    stats: ['8 routing strategies', 'Live config reload'],
     tags: ['Go', 'sync.RWMutex', 'fsnotify', 'YAML'],
     url: 'https://github.com/garv2003/go-load-balancer' },
 ];
@@ -80,6 +80,7 @@ const contacts = [
     .hero-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
     .hero-link{font-family:var(--mono);font-size:13px;color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:8px 15px;}
     .hero-link:hover{color:var(--text);border-color:var(--accent);text-decoration:none;}
+    .hero-cta{color:var(--accent);border-color:var(--accent-d);}
     .kpi-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:52px;}
     .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 26px;min-width:104px;}
     .kpi:hover{border-color:var(--accent);}
@@ -136,10 +137,11 @@ const contacts = [
   <div class="home">
     <section id="hero">
       <div class="hero-glow" aria-hidden="true"></div>
-      <p class="hero-eyebrow">New Delhi, India · Best Performer @ Octro · Open to Backend Roles</p>
+      <p class="hero-eyebrow">New Delhi, India · Backend Engineer @ Octro · Java, Go &amp; Distributed Systems</p>
       <h1 class="hero-name">Garv Aggarwal</h1>
       <p class="hero-title">Backend engineer building <b>distributed Java and Go systems</b> in production. On-call for 54 services. Exploring <b>LLMs &amp; AI systems</b>.</p>
       <div class="hero-links">
+        <a class="hero-link hero-cta" href="mailto:aggarwalgarv0505@gmail.com">Get in touch</a>
         <a class="hero-link" href="/systems">System designs →</a>
         <a class="hero-link" href="/blog/">Blog →</a>
         <a class="hero-link" href="/resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
@@ -148,7 +150,7 @@ const contacts = [
       </div>
       <div class="kpi-row">
         {kpis.map((k) => (
-          <div class="kpi"><span class="kpi-val" data-target={k.v}>0</span><span class="kpi-label">{k.l}</span></div>
+          <div class="kpi"><span class="kpi-val" data-target={k.v}>{k.v}</span><span class="kpi-label">{k.l}</span></div>
         ))}
       </div>
     </section>
@@ -174,7 +176,7 @@ const contacts = [
         <p class="section-label">// Production Work</p>
         <div class="employer-row">
           <span class="employer-name">Octro Inc — Member of Technical Staff</span>
-          <span class="employer-period">Mar 2025 – Present</span>
+          <span class="employer-period">Aug 2025 – Present · Intern Mar–Jul 2025</span>
         </div>
         {work.map((e) => (
           <div class="entry">
@@ -210,7 +212,7 @@ const contacts = [
 
       <section class="content reveal" id="contact">
         <p class="section-label">// Contact</p>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:24px;max-width:480px;">Open to backend engineering roles in distributed systems, platform engineering, or AI/LLM infrastructure.</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:24px;max-width:480px;">Happy to talk about distributed systems, platform engineering, or AI/LLM infrastructure.</p>
         <div class="contact-grid">
           {contacts.map((c) => (
             <a class="contact-card card-hoverable" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
