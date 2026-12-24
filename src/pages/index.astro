@@ -48,6 +48,16 @@ const projects = [
     stats: ['8 routing strategies', 'Live config reload'],
     tags: ['Go', 'sync.RWMutex', 'fsnotify', 'YAML'],
     url: 'https://github.com/garv2003/go-load-balancer' },
+  { title: 'Distributed Rate Limiter',
+    body: 'Rate-limiting service in Go with HTTP and gRPC APIs — several servers enforce one shared limit per key, because an atomic Redis Lua script checks and records each request in a single step.',
+    stats: ['4 strategies', 'One limit across servers'],
+    tags: ['Go', 'Redis', 'Lua', 'gRPC', 'Prometheus'],
+    url: 'https://github.com/garv2003/distributed-rate-limiter' },
+  { title: 'Crash-Safe Key-Value Store',
+    body: 'Key-value store in Go on a hand-written write-ahead log with checksums, snapshots, and recovery from half-written records, plus a separate cluster mode replicated with Raft.',
+    stats: ['Fault-injection tests', '3-node Raft cluster'],
+    tags: ['Go', 'Write-ahead log', 'Raft'],
+    url: 'https://github.com/garv2003/wal-kv-store' },
 ];
 
 const stack = ['Java','Go','Spring Boot','MongoDB','Redis','RabbitMQ','ZooKeeper','Amazon SQS','WebSockets','Docker','AWS','Avro / BI','Kafka','Kubernetes','Grafana','Prometheus','Tempo','Linux','JavaScript','TypeScript'];
